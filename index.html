@@ -425,17 +425,60 @@
         font-weight: 700;
         color: #fff;
         text-align: center;
-        padding: 1.5rem;
+        padding: 0;
         font-size: 0.95rem;
         line-height: 1.4;
-        overflow: hidden;
+        position: relative;
+      }
+
+      .shop-category-card::before {
+        content: "";
+        position: absolute;
+        inset: -1px;
+        border: 1.5px solid #a50034;
+        border-radius: 12px;
+        pointer-events: none;
+        z-index: 2;
+        filter: drop-shadow(0 0 3px rgba(165, 0, 52, 0.5));
+        transition: -webkit-mask-position 0.6s ease-in-out, mask-position 0.6s ease-in-out;
+        -webkit-mask-image: linear-gradient(#fff, #fff), linear-gradient(#fff, #fff);
+        -webkit-mask-size: 50px 50px, 50px 50px;
+        -webkit-mask-repeat: no-repeat, no-repeat;
+        -webkit-mask-position: 100% 0%, 0% 100%;
+        mask-image: linear-gradient(#fff, #fff), linear-gradient(#fff, #fff);
+        mask-size: 50px 50px, 50px 50px;
+        mask-repeat: no-repeat, no-repeat;
+        mask-position: 100% 0%, 0% 100%;
+      }
+
+      .shop-category-card:hover::before {
+        -webkit-mask-position: 0% 0%, 100% 100%;
+        mask-position: 0% 0%, 100% 100%;
+      }
+
+      .shop-category-card::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        border-radius: 12px;
+        pointer-events: none;
+        z-index: 3;
+        background: linear-gradient(105deg, transparent 20%, rgba(255, 255, 255, 0.6) 50%, transparent 80%) no-repeat;
+        background-size: 200% 100%;
+        background-position: 200% 0;
+        transition: background-position 0.6s ease-in-out;
+      }
+
+      .shop-category-card:hover::after {
+        background-position: -100% 0;
       }
 
       .shop-category-card img {
         width: 100%;
         height: 100%;
-        object-fit: contain;
+        object-fit: cover;
         display: block;
+        border-radius: 12px;
       }
 
       .shop-category-card:hover {
@@ -1981,24 +2024,28 @@
           <!-- Card 1 -->
           <a href="#" class="shop-category-item">
             <div class="shop-category-card" style="background-color: #f0f0f0;">
+              <img src="home-appliances.png" alt="Home Appliances" />
             </div>
             <div class="shop-category-label">Home Appliances</div>
           </a>
           <!-- Card 2 -->
           <a href="#" class="shop-category-item">
             <div class="shop-category-card" style="background-color: #f0f0f0;">
+              <img src="televisions.png" alt="Televisions" />
             </div>
             <div class="shop-category-label">Televisions</div>
           </a>
           <!-- Card 3 -->
           <a href="#" class="shop-category-item">
             <div class="shop-category-card" style="background-color: #f0f0f0;">
+              <img src="air%20conditioners.png" alt="Air Conditioners" />
             </div>
             <div class="shop-category-label">Air Conditioners</div>
           </a>
           <!-- Card 4 -->
           <a href="#" class="shop-category-item">
             <div class="shop-category-card" style="background-color: #f0f0f0;">
+              <img src="audio.png" alt="Audio" />
             </div>
             <div class="shop-category-label">Audio</div>
           </a>
@@ -2028,27 +2075,27 @@
           <div class="product-grid" style="grid-template-columns: repeat(4, 1fr); gap: 2rem; width: 100%;">
             <!-- Must Have 1 -->
             <article class="product-card">
-              <h3>HP Workstation</h3>
-              <img src="https://www-konga-com-res.cloudinary.com/image/upload/f_auto,q_auto,w_1920,c_limit/media/catalog/product/H/U/118566_1775817869.png" alt="HP Workstation" />
-              <a href="https://www.konga.com/search?q=HP+Workstation" class="product-btn">Buy Now</a>
+              <h3>Chest Freezer</h3>
+              <img src="https://www-konga-com-res.cloudinary.com/image/upload/f_auto,q_auto,w_400,c_limit/media/catalog/product/X/D/229301_1781857339.jpg" alt="Chest Freezer" />
+              <a href="https://www.konga.com/search?q=Chest+Freezer" class="product-btn">Buy Now</a>
             </article>
             <!-- Must Have 2 -->
             <article class="product-card">
-              <h3>Omen Laptops</h3>
-              <img src="https://www-konga-com-res.cloudinary.com/image/upload/f_auto,q_auto,w_400,c_limit/media/catalog/product/U/I/118566_1776263615.jpg" alt="Omen Laptops" />
-              <a href="https://www.konga.com/search?q=HP+Omen+Laptops" class="product-btn">Buy Now</a>
+              <h3>Refrigerator</h3>
+              <img src="https://www-konga-com-res.cloudinary.com/image/upload/f_auto,q_auto,w_400,c_limit/media/catalog/product/D/O/229301_1773215313.jpg" alt="Refrigerator" />
+              <a href="https://www.konga.com/search?q=Refrigerator" class="product-btn">Buy Now</a>
             </article>
             <!-- Must Have 3 -->
             <article class="product-card">
-              <h3>Omen Desk PCs</h3>
-              <img src="https://www-konga-com-res.cloudinary.com/image/upload/f_auto,q_auto,w_400,c_limit/media/catalog/product/E/S/118566_1776261783.jpg" alt="Omen Desk PCs" />
-              <a href="https://www.konga.com/search?q=HP+Omen+Desktop" class="product-btn">Buy Now</a>
+              <h3>Dehumidifier</h3>
+              <img src="https://www-konga-com-res.cloudinary.com/image/upload/f_auto,q_auto,w_400,c_limit/media/catalog/product/H/D/229301_1779269083.jpg" alt="Dehumidifier" />
+              <a href="https://www.konga.com/search?q=Dehumidifier" class="product-btn">Buy Now</a>
             </article>
             <!-- Must Have 4 -->
             <article class="product-card">
-              <h3>Students Laptops</h3>
-              <img src="https://www-konga-com-res.cloudinary.com/image/upload/f_auto,q_auto,w_1920,c_limit/media/catalog/product/T/H/181128_1781017103.jpg" alt="Students Laptops" />
-              <a href="https://www.konga.com/search?q=HP+Students+Laptops" class="product-btn">Buy Now</a>
+              <h3>Washing Machine</h3>
+              <img src="https://www-konga-com-res.cloudinary.com/image/upload/f_auto,q_auto,w_400,c_limit/media/catalog/product/L/R/229301_1747391983.jpg" alt="Washing Machine" />
+              <a href="https://www.konga.com/search?q=WashingMachine" class="product-btn">Buy Now</a>
             </article>
           </div>
         </div>
@@ -2076,27 +2123,27 @@
           <div class="product-grid" style="grid-template-columns: repeat(4, 1fr); gap: 2rem; width: 100%;">
             <!-- Must Have 1 -->
             <article class="product-card">
-              <h3>HP Workstation</h3>
-              <img src="https://www-konga-com-res.cloudinary.com/image/upload/f_auto,q_auto,w_1920,c_limit/media/catalog/product/H/U/118566_1775817869.png" alt="HP Workstation" />
-              <a href="https://www.konga.com/search?q=HP+Workstation" class="product-btn">Buy Now</a>
+              <h3>OLED AI TVs</h3>
+              <img src="https://www-konga-com-res.cloudinary.com/image/upload/f_auto,q_auto,w_400,c_limit/media/catalog/product/U/E/229301_1737796237.jpg" alt="OLED AI TVs" />
+              <a href="#" class="product-btn">Buy Now</a>
             </article>
             <!-- Must Have 2 -->
             <article class="product-card">
-              <h3>Omen Laptops</h3>
-              <img src="https://www-konga-com-res.cloudinary.com/image/upload/f_auto,q_auto,w_400,c_limit/media/catalog/product/U/I/118566_1776263615.jpg" alt="Omen Laptops" />
-              <a href="https://www.konga.com/search?q=HP+Omen+Laptops" class="product-btn">Buy Now</a>
-            </article>
+              <h3>QNED AI TVs</h3>
+              <img src="https://www-konga-com-res.cloudinary.com/image/upload/f_auto,q_auto,w_400,c_limit/media/catalog/product/U/N/229301_1737795278.jpg" alt="QNED AI TVs" />
+              <a href="#" class="product-btn">Buy Now</a>
+            </article>  
             <!-- Must Have 3 -->
             <article class="product-card">
-              <h3>Omen Desk PCs</h3>
-              <img src="https://www-konga-com-res.cloudinary.com/image/upload/f_auto,q_auto,w_400,c_limit/media/catalog/product/E/S/118566_1776261783.jpg" alt="Omen Desk PCs" />
-              <a href="https://www.konga.com/search?q=HP+Omen+Desktop" class="product-btn">Buy Now</a>
+              <h3>NanoCell AI TVs</h3>
+              <img src="https://www-konga-com-res.cloudinary.com/image/upload/f_auto,q_auto,w_400,c_limit/media/catalog/product/L/T/229301_1737793568.jpg" alt="NanoCell AI TVs" />
+              <a href="#" class="product-btn">Buy Now</a>
             </article>
             <!-- Must Have 4 -->
             <article class="product-card">
-              <h3>Students Laptops</h3>
-              <img src="https://www-konga-com-res.cloudinary.com/image/upload/f_auto,q_auto,w_1920,c_limit/media/catalog/product/T/H/181128_1781017103.jpg" alt="Students Laptops" />
-              <a href="https://www.konga.com/search?q=HP+Students+Laptops" class="product-btn">Buy Now</a>
+              <h3>UHD AI TVs</h3>
+              <img src="https://www-konga-com-res.cloudinary.com/image/upload/f_auto,q_auto,w_400,c_limit/media/catalog/product/L/G/_1742567801.png" alt="UHD TVs" />
+              <a href="https://www.konga.com/product/lg-43-uhd-ai-think-4k-smart-satellite-av-3-hdmi-1-usb-dtv-tv-43lr6000-2-years-warranty-6393068?cid=7773" class="product-btn">Buy Now</a>
             </article>
           </div>
         </div>
@@ -2119,37 +2166,6 @@
       </div>
     </section>
 
-    <div class="shop-category-container">
-        <div style="background-color: #ffffff; border-radius: 0 0 24px 24px; padding: 2rem; width: 100%;">
-          <div class="product-grid" style="grid-template-columns: repeat(4, 1fr); gap: 2rem; width: 100%;">
-            <!-- Must Have 1 -->
-            <article class="product-card">
-              <h3>HP Workstation</h3>
-              <img src="https://www-konga-com-res.cloudinary.com/image/upload/f_auto,q_auto,w_1920,c_limit/media/catalog/product/H/U/118566_1775817869.png" alt="HP Workstation" />
-              <a href="https://www.konga.com/search?q=HP+Workstation" class="product-btn">Buy Now</a>
-            </article>
-            <!-- Must Have 2 -->
-            <article class="product-card">
-              <h3>Omen Laptops</h3>
-              <img src="https://www-konga-com-res.cloudinary.com/image/upload/f_auto,q_auto,w_400,c_limit/media/catalog/product/U/I/118566_1776263615.jpg" alt="Omen Laptops" />
-              <a href="https://www.konga.com/search?q=HP+Omen+Laptops" class="product-btn">Buy Now</a>
-            </article>
-            <!-- Must Have 3 -->
-            <article class="product-card">
-              <h3>Omen Desk PCs</h3>
-              <img src="https://www-konga-com-res.cloudinary.com/image/upload/f_auto,q_auto,w_400,c_limit/media/catalog/product/E/S/118566_1776261783.jpg" alt="Omen Desk PCs" />
-              <a href="https://www.konga.com/search?q=HP+Omen+Desktop" class="product-btn">Buy Now</a>
-            </article>
-            <!-- Must Have 4 -->
-            <article class="product-card">
-              <h3>Students Laptops</h3>
-              <img src="https://www-konga-com-res.cloudinary.com/image/upload/f_auto,q_auto,w_1920,c_limit/media/catalog/product/T/H/181128_1781017103.jpg" alt="Students Laptops" />
-              <a href="https://www.konga.com/search?q=HP+Students+Laptops" class="product-btn">Buy Now</a>
-            </article>
-          </div>
-        </div>
-      </div>
-
     <!-- Audio Section -->
     <section class="shop-by-category-section section-reset" style="margin-top: 0.5rem !important;">
       <div class="shop-by-category-header" style="background-color: #a50034; border-radius: 12px 12px 0 0;">
@@ -2166,37 +2182,6 @@
         </div>
       </div>
     </section>
-
-    <div class="shop-category-container">
-        <div style="background-color: #ffffff; border-radius: 0 0 24px 24px; padding: 2rem; width: 100%;">
-          <div class="product-grid" style="grid-template-columns: repeat(4, 1fr); gap: 2rem; width: 100%;">
-            <!-- Must Have 1 -->
-            <article class="product-card">
-              <h3>HP Workstation</h3>
-              <img src="https://www-konga-com-res.cloudinary.com/image/upload/f_auto,q_auto,w_1920,c_limit/media/catalog/product/H/U/118566_1775817869.png" alt="HP Workstation" />
-              <a href="https://www.konga.com/search?q=HP+Workstation" class="product-btn">Buy Now</a>
-            </article>
-            <!-- Must Have 2 -->
-            <article class="product-card">
-              <h3>Omen Laptops</h3>
-              <img src="https://www-konga-com-res.cloudinary.com/image/upload/f_auto,q_auto,w_400,c_limit/media/catalog/product/U/I/118566_1776263615.jpg" alt="Omen Laptops" />
-              <a href="https://www.konga.com/search?q=HP+Omen+Laptops" class="product-btn">Buy Now</a>
-            </article>
-            <!-- Must Have 3 -->
-            <article class="product-card">
-              <h3>Omen Desk PCs</h3>
-              <img src="https://www-konga-com-res.cloudinary.com/image/upload/f_auto,q_auto,w_400,c_limit/media/catalog/product/E/S/118566_1776261783.jpg" alt="Omen Desk PCs" />
-              <a href="https://www.konga.com/search?q=HP+Omen+Desktop" class="product-btn">Buy Now</a>
-            </article>
-            <!-- Must Have 4 -->
-            <article class="product-card">
-              <h3>Students Laptops</h3>
-              <img src="https://www-konga-com-res.cloudinary.com/image/upload/f_auto,q_auto,w_1920,c_limit/media/catalog/product/T/H/181128_1781017103.jpg" alt="Students Laptops" />
-              <a href="https://www.konga.com/search?q=HP+Students+Laptops" class="product-btn">Buy Now</a>
-            </article>
-          </div>
-        </div>
-      </div>
 
     <!-- YouTube Section -->
     <section class="youtube-section section-reset" style="margin-top: 2rem !important;">
